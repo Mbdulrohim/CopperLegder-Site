@@ -1,0 +1,288 @@
+[
+  {
+    "slug": "software-project-handover-checklist",
+    "title": "What should a software project handover include?",
+    "primaryQuery": "software project handover checklist",
+    "description": "Agree who controls the source code, accounts, release process and support records before calling a software project complete.",
+    "editorialDate": "2026-12-11",
+    "published": "2026-12-20",
+    "sections": [
+      {
+        "heading": "A running application is only part of the handover",
+        "text": "Ask for an inventory of the source repository, hosting account, domain, data store and third-party services. Record who owns each account and how the business can regain access when an employee or supplier changes. Keep passwords and recovery material in an appropriate private system, rather than putting secrets in a shared project document. A screenshot of an administration screen proves very little about who can maintain the service."
+      },
+      {
+        "heading": "Rehearse the work another team would inherit",
+        "text": "Have the delivery team demonstrate a release from the documented source, identify the version currently live and explain how an unsuccessful release is handled. Ask for configuration requirements without secret values, a data-export description and the operating tasks that still require technical help. For a hypothetical booking service, the exercise should show where bookings are stored and how a failed notification is investigated, not merely how to change the homepage."
+      },
+      {
+        "heading": "Write down the boundaries of continuing support",
+        "text": "Record the contact route, included support work and how changes are requested. Separate fixes to agreed behaviour from new features and third-party costs. A useful final test is whether a new maintainer can locate the documents and explain the first steps without depending on one person\u2019s memory. Discuss gaps before closing the project, while the original team is still available."
+      }
+    ],
+    "author": "Copper Ledger Editorial",
+    "related": [
+      "compare-software-proposals-ongoing-work",
+      "data-migration-reconciliation-dry-run"
+    ],
+    "sources": []
+  },
+  {
+    "slug": "staging-acceptance-test-business-software",
+    "title": "How to review software in staging before launch",
+    "primaryQuery": "software staging acceptance test",
+    "description": "Use realistic business scenarios in a separate test environment to review a software release before customers and live records depend on it.",
+    "editorialDate": "2026-12-12",
+    "published": "2026-12-20",
+    "sections": [
+      {
+        "heading": "Make the environment recognisable",
+        "text": "Ask which address is for review, which version is installed and whether its accounts, payments and messages are isolated from production. An unfamiliar preview address is not evidence of isolation. GOV.UK\u2019s service guidance recommends staging that closely resembles production for testing. The practical buyer question is which live conditions have been represented and which remain untested."
+      },
+      {
+        "heading": "Review a complete scenario",
+        "text": "Prepare a short fictional transaction from beginning to end. For example, create a sample enquiry, assign it, change its details and check what the next person sees. Include a cancellation or correction rather than testing only the happy path. Write the expected result beside each step so that a developer and an operations manager are reviewing the same behaviour. Use invented test records instead of casually copying customer information."
+      },
+      {
+        "heading": "Approve the behaviour you actually saw",
+        "text": "Keep a dated list of passed scenarios, unresolved defects and accepted limitations. Ask which changes will be deployed and who will verify the live version afterwards. Staging approval is not a promise that every production failure has been eliminated; it is evidence about a defined release. If the build changes after review, identify what needs another check before launch."
+      }
+    ],
+    "author": "Copper Ledger Editorial",
+    "related": [
+      "compare-software-proposals-ongoing-work",
+      "data-migration-reconciliation-dry-run"
+    ],
+    "sources": [
+      "https://www.gov.uk/service-manual/technology/working-in-pre-production-environments"
+    ]
+  },
+  {
+    "slug": "data-migration-reconciliation-dry-run",
+    "title": "Before importing business data, rehearse the reconciliation",
+    "primaryQuery": "business data migration dry run",
+    "description": "Check identifiers, totals, exceptions and the cutover plan in a trial import before replacing a working business record system.",
+    "editorialDate": "2026-12-13",
+    "published": "2026-12-20",
+    "sections": [
+      {
+        "heading": "Decide what a correct move means",
+        "text": "A successful import is more than a message saying that a file uploaded. List the records that must move and the relationships that must survive. A customer may have several open requests, each with its own history. Decide which identifiers should remain stable and which source is authoritative when two records disagree. Keep an untouched source export so that a trial does not become the only remaining copy."
+      },
+      {
+        "heading": "Reconcile a representative trial",
+        "text": "Choose a sample containing normal records, duplicates, missing values and an unusually old entry. Compare counts and selected totals, then trace individual records through their related information. For example, check that a completed request stays completed and that the correct customer still owns it. Put rejected rows in an exception list with reasons; silently dropping them creates an attractive result that nobody can explain."
+      },
+      {
+        "heading": "Define the cutover and fallback",
+        "text": "Agree when the old system stops accepting updates, how changes during the transition are handled and who signs off the reconciliation. Decide when the move must stop if agreed checks fail. GOV.UK\u2019s legacy guidance discusses keeping changeovers manageable; a trial gives the team evidence for its own cutover decision. Do not delete the old source simply because the new screen appears populated."
+      }
+    ],
+    "author": "Copper Ledger Editorial",
+    "related": [
+      "software-project-handover-checklist",
+      "staging-acceptance-test-business-software"
+    ],
+    "sources": [
+      "https://www.gov.uk/service-manual/technology/moving-away-from-legacy-systems"
+    ]
+  },
+  {
+    "slug": "prioritise-software-changes-after-launch",
+    "title": "How to prioritise software changes after launch",
+    "primaryQuery": "prioritise software changes after launch",
+    "description": "Turn requests from staff into a clear change list by recording the blocked task, frequency, workaround and evidence before choosing the next release.",
+    "editorialDate": "2026-12-14",
+    "published": "2026-12-20",
+    "sections": [
+      {
+        "heading": "Start with the task behind the request",
+        "text": "Replace \u201cwe need another dashboard\u201d with a description of the decision a person cannot make today. Ask who is affected, when it happens and what they currently do instead. One staff member may need a missing filter while another needs different permissions; the same proposed screen will not necessarily solve both problems. Keep those underlying needs visible before estimating a design."
+      },
+      {
+        "heading": "Compare consequences rather than enthusiasm",
+        "text": "For each request, record frequency, business impact, current workaround and the evidence supporting it. Use a sample incident or anonymised record where possible. A rare failure that blocks completion may deserve attention before a frequently requested cosmetic change. Avoid giving every request an invented monetary value; state what is known and what still needs observation."
+      },
+      {
+        "heading": "Choose a release small enough to verify",
+        "text": "Group related changes around one outcome, define its acceptance example and identify dependencies. Keep the rest in a visible queue instead of promising everything at once. After release, ask whether the original task became easier and whether a workaround disappeared. That check prevents a team from measuring progress only by the number of features delivered."
+      }
+    ],
+    "author": "Copper Ledger Editorial",
+    "related": [
+      "software-project-handover-checklist",
+      "staging-acceptance-test-business-software"
+    ],
+    "sources": []
+  },
+  {
+    "slug": "business-software-internet-outage-plan",
+    "title": "Plan what staff do when business software loses internet",
+    "primaryQuery": "business software internet outage plan",
+    "description": "Define the work that can pause, the records staff may capture safely and the reconciliation needed when an internet connection returns.",
+    "editorialDate": "2026-12-15",
+    "published": "2026-12-20",
+    "sections": [
+      {
+        "heading": "Establish what works without a connection",
+        "text": "Ask the supplier to demonstrate the exact tasks available offline on the devices staff actually use. A page remaining open does not prove that new records have saved or synchronised. Distinguish cached viewing, local entry and server-confirmed work. Record what the interface shows when a connection fails, and whether staff can tell that an action is still waiting."
+      },
+      {
+        "heading": "Give the interruption a bounded routine",
+        "text": "Decide which tasks may continue manually and which must pause because they rely on current shared records. Give any temporary record a clear reference, time and responsible person. A hypothetical repair desk might record a customer\u2019s request on a controlled temporary form while postponing a status change that another branch could act on. Avoid collecting more personal information simply because the normal screen is unavailable."
+      },
+      {
+        "heading": "Reconcile before returning to normal",
+        "text": "Assign someone to check queued or temporary entries when service returns. Confirm what already reached the server before re-entering it, so an outage does not become duplicate work. Test the recovery routine during a planned rehearsal with safe sample records. An offline claim becomes useful only when the team understands the limits and can recognise a completed recovery."
+      }
+    ],
+    "author": "Copper Ledger Editorial",
+    "related": [
+      "software-project-handover-checklist",
+      "staging-acceptance-test-business-software"
+    ],
+    "sources": []
+  },
+  {
+    "slug": "staff-permissions-business-software-review",
+    "title": "Review staff permissions using real work scenarios",
+    "primaryQuery": "staff permissions business software review",
+    "description": "Map actions to roles, test allowed and denied scenarios, and agree an access-removal routine before giving a team live business software accounts.",
+    "editorialDate": "2026-12-16",
+    "published": "2026-12-20",
+    "sections": [
+      {
+        "heading": "Describe actions before inventing job titles",
+        "text": "List the actions that change business records: create, approve, edit, export, cancel and delete, where the application supports them. Then identify who needs each action and why. Two people called manager may have different responsibilities. Ask how exceptions are approved rather than treating an administrator account as the default solution to every missing permission."
+      },
+      {
+        "heading": "Check both sides of the permission",
+        "text": "In a safe test environment, demonstrate that an authorised role can complete a task and an unauthorised role cannot. Test the actual operation, not only whether its button is hidden. Include the handover between roles: a request may be visible to a reviewer without allowing that reviewer to alter its origin. Keep sample accounts separate from live staff identities."
+      },
+      {
+        "heading": "Include joiners, leavers and temporary cover",
+        "text": "Agree who grants access, reviews it and removes it when responsibilities change. Record how temporary cover ends and who owns any shared operational mailbox. Keep the review proportionate: the aim is a clear responsibility map, not a complicated hierarchy nobody maintains. Ask the delivery team to document the agreed role rules with the rest of the project handover."
+      }
+    ],
+    "author": "Copper Ledger Editorial",
+    "related": [
+      "software-project-handover-checklist",
+      "staging-acceptance-test-business-software"
+    ],
+    "sources": []
+  },
+  {
+    "slug": "write-useful-software-support-ticket",
+    "title": "How to write a software support ticket that can be investigated",
+    "primaryQuery": "write useful software support ticket",
+    "description": "Give support the expected result, actual result, time and safe reproduction steps so the team can investigate without guessing what happened.",
+    "editorialDate": "2026-12-17",
+    "published": "2026-12-20",
+    "sections": [
+      {
+        "heading": "Describe the difference you observed",
+        "text": "Start with what you were trying to do and the result you expected. Then state what actually happened, including the exact visible error. \u201cThe export button returned an empty file after I selected last week\u201d is more useful than \u201cthe system is broken.\u201d Include the date, time and environment so support does not investigate a staging event as a production incident."
+      },
+      {
+        "heading": "Add a small reproduction example",
+        "text": "Write the shortest sequence of steps that produced the problem and say whether it repeats. Include browser or device details when relevant, plus a redacted screenshot that shows the surrounding controls. Do not send passwords, access codes or an unfiltered customer export. If a record reference is needed, use the agreed private support route rather than posting it publicly."
+      },
+      {
+        "heading": "Say what the interruption prevents",
+        "text": "Explain whether work is stopped, a workaround exists or only one account is affected. Keep observations separate from theories about the cause. Ask for a ticket reference and record the result of any agreed retest. A useful support trail makes it possible to tell a new failure from a repeat of an unresolved one without reconstructing a conversation from scattered messages."
+      }
+    ],
+    "author": "Copper Ledger Editorial",
+    "related": [
+      "software-project-handover-checklist",
+      "staging-acceptance-test-business-software"
+    ],
+    "sources": []
+  },
+  {
+    "slug": "software-integration-duplicate-records",
+    "title": "When two business systems disagree, trace one record first",
+    "primaryQuery": "business software integration reconciliation",
+    "description": "Use stable references, status definitions and exception records to investigate an integration mismatch before bulk re-entering or deleting information.",
+    "editorialDate": "2026-12-18",
+    "published": "2026-12-20",
+    "sections": [
+      {
+        "heading": "Choose one specific mismatch",
+        "text": "Pick a known record that appears differently in the two systems. Write down its stable reference, the time of the action and the status each system shows. An order, fulfilment and payment may have related but different identities; similar customer names alone are a weak way to match them. Ask which system owns each part of the process before deciding which display is wrong."
+      },
+      {
+        "heading": "Separate waiting from failed and duplicated",
+        "text": "Find out how the integration reports work that is queued, rejected or completed. Ask what happens when the same event is received again and how a failed event is reviewed. These are acceptance questions for the implementer, not a reason for staff to replay requests manually. Re-entering a transaction without checking its original outcome can make reconciliation harder."
+      },
+      {
+        "heading": "Give exceptions an owner",
+        "text": "Keep a small exception log containing the reference, conflicting observations, reviewer and resolution. Agree who may correct each source record and how the correction is verified in the other system. If the mismatch affects many records, first establish the pattern using a safe sample. A bulk fix should follow an understood cause and a reviewable plan rather than a guess based on one screen."
+      }
+    ],
+    "author": "Copper Ledger Editorial",
+    "related": [
+      "software-project-handover-checklist",
+      "staging-acceptance-test-business-software"
+    ],
+    "sources": []
+  },
+  {
+    "slug": "accessible-business-form-acceptance-checks",
+    "title": "Check a business form with mistakes as well as correct answers",
+    "primaryQuery": "accessible business form acceptance checks",
+    "description": "Review labels, keyboard use, error messages and saved answers so a business form can be completed without relying on perfect input or a mouse.",
+    "editorialDate": "2026-12-19",
+    "published": "2026-12-20",
+    "sections": [
+      {
+        "heading": "Try the task without the expected shortcuts",
+        "text": "Use the keyboard to move through the form and confirm that each control has a meaningful label. Try a longer name, a missing optional answer and an incomplete required field. W3C\u2019s form guidance explains that people need understandable notifications when input needs correction. The business question is whether someone can identify the problem and continue the task."
+      },
+      {
+        "heading": "Make recovery part of the review",
+        "text": "Submit a sample with a deliberately incorrect answer. Check that the message identifies the relevant field and explains what needs to change without discarding correct work elsewhere. Do not rely on colour alone to convey an error. An example instruction such as \u201cEnter the delivery contact\u2019s phone number\u201d gives more direction than a generic failure banner."
+      },
+      {
+        "heading": "Test the confirmation too",
+        "text": "Complete the correction and verify that the success message matches what actually saved. Ask how accidental repeated submissions are handled and how someone can review the result. These checks are an initial acceptance exercise, not a complete accessibility audit or a compliance certificate. Include users and specialist assessment where the service needs a broader evaluation."
+      }
+    ],
+    "author": "Copper Ledger Editorial",
+    "related": [
+      "software-project-handover-checklist",
+      "staging-acceptance-test-business-software"
+    ],
+    "sources": [
+      "https://www.w3.org/WAI/tutorials/forms/notifications/"
+    ]
+  },
+  {
+    "slug": "compare-software-proposals-ongoing-work",
+    "title": "Compare software proposals beyond the launch price",
+    "primaryQuery": "compare custom software proposals ongoing support",
+    "description": "Compare the same delivery scope, acceptance criteria, account ownership and continuing responsibilities before choosing between software proposals.",
+    "editorialDate": "2026-12-20",
+    "published": "2026-12-20",
+    "sections": [
+      {
+        "heading": "Put the proposed outcomes side by side",
+        "text": "Write a short list of tasks the software must support and ask each supplier how those tasks appear in its proposal. Separate included functionality from optional additions and assumptions. A lower total may cover fewer workflows or leave data preparation to your team. Make those boundaries visible before treating two offers as directly comparable."
+      },
+      {
+        "heading": "Identify what continues after launch",
+        "text": "List hosting, third-party services, maintenance, support and future changes as separate responsibilities. Ask who pays each provider, who controls the account and how usage-related costs are reviewed. Do not accept a universal price estimate from a guide: the relevant figures come from the actual service choices and the supplier\u2019s written scope."
+      },
+      {
+        "heading": "Ask how completion will be demonstrated",
+        "text": "Agree review scenarios, documentation and the handover expected at the end. Ask how rejected work is corrected and how a new request changes the scope. For an illustrative appointment service, acceptance might include creating, moving and cancelling a sample appointment rather than approving a collection of screenshots. A proposal becomes easier to assess when both the outcome and the continuing work are explicit."
+      }
+    ],
+    "author": "Copper Ledger Editorial",
+    "related": [
+      "software-project-handover-checklist",
+      "staging-acceptance-test-business-software"
+    ],
+    "sources": []
+  }
+]

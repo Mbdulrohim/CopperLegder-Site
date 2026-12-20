@@ -1,3 +1,4 @@
+import notes from '../content/notes.json';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { site } from '../content/site';
 
@@ -93,6 +94,11 @@ export function NotesPage() {
         <p className="mt-9 max-w-2xl text-xl sm:text-2xl leading-[1.5] tracking-[-0.02em] text-[#57534e]">Ideas and lessons from building software for businesses.</p>
 
         <section className="mt-20 sm:mt-28 border-t border-[#1c1917]">
+          {notes.map(entry => <a key={entry.slug} href={`/notes/${entry.slug}/`} className="block py-10 border-b border-[#dedbd3]">
+            <h2 className="font-editorial text-3xl sm:text-4xl">{entry.title}</h2>
+            <p className="mt-4 max-w-3xl text-[#78716c]">{entry.description}</p>
+            <p className="mt-4 text-sm text-[#78716c]">Editorial date: {entry.editorialDate} · Published: {entry.published}</p>
+          </a>)}
           <a href={note.slug} className="group grid md:grid-cols-12 gap-6 md:gap-10 py-10 sm:py-14 border-b border-[#dedbd3]">
             <h2 className="md:col-span-7 font-editorial text-4xl sm:text-5xl leading-[1.08] tracking-[-0.03em] group-hover:text-[#9a650d] transition-colors">{note.title}</h2>
             <div className="md:col-span-4 md:col-start-9 flex flex-col justify-between gap-8">

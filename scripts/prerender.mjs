@@ -26,7 +26,7 @@ const fail = (message) => {
 
 if (!fs.existsSync(SSR_ENTRY)) fail(`${SSR_ENTRY} is missing — run the --ssr build first`);
 
-const { render, site, pages, jsonLd } = await import(pathToFileURL(SSR_ENTRY).href);
+const { render, site, pages, jsonLd, notes } = await import(pathToFileURL(SSR_ENTRY).href);
 
 const escape = (value) =>
   value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -45,7 +45,16 @@ for (const [route, meta] of Object.entries(pages)) {
   const url = `${site.url}${route}`;
   const title = escape(meta.title);
   const description = escape(meta.description);
+  const article = notes.find(note => route === `/notes/${note.slug}/`);
+  const schema = article ? { ...jsonLd, '@graph': [...jsonLd['@graph'], {
+    '@type': 'BlogPosting', headline: article.title, description: article.description,
+    mainEntityOfPage: url, url, datePublished: article.published, dateModified: article.published,
+    author: { '@type': 'Organization', name: article.author },
+    publisher: { '@id': `${site.url}/#org` }, image: `${site.url}${site.ogImage}`,
+    inLanguage: 'en-NG'
+  }] } : jsonLd;
   let html = template;
+  html = html.replace("</head>", `<link rel="alternate" type="application/rss+xml" title="Copper Ledger Notes" href="${site.url}/notes/rss.xml" /></head>`);
 
   html = swap(html, /<title>[\s\S]*?<\/title>/, `<title>${title}</title>`, 'the title');
   html = swap(html, /(<meta\s+name="description"\s+content=")[^"]*(")/, `$1${description}$2`, 'the description');
@@ -60,7 +69,7 @@ for (const [route, meta] of Object.entries(pages)) {
   html = swap(
     html,
     /<script type="application\/ld\+json">[\s\S]*?<\/script>/,
-    `<script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>`,
+    `<script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>`,
     'the ld+json block',
   );
 

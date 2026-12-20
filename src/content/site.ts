@@ -1,3 +1,4 @@
+import notes from './notes.json';
 /**
  * Every fact copperledgerhq.com states, in one place.
  *
@@ -34,7 +35,7 @@ export const site = {
   ],
 } as const;
 
-export const pages = {
+export const pages: Record<string, { title: string; description: string }> = {
   '/': {
     title: site.title,
     description: site.description,
@@ -51,6 +52,7 @@ export const pages = {
     title: 'Team | Copper Ledger',
     description: 'Meet the people who build Copper Ledger, Suite and its custom software.',
   },
+  ...Object.fromEntries(notes.map(note => [`/notes/${note.slug}/`, { title: `${note.title} | Copper Ledger`, description: note.description }])),
   '/notes/': {
     title: 'Notes | Copper Ledger',
     description: 'Notes from Copper Ledger about building useful, reliable business software.',

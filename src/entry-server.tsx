@@ -11,3 +11,5 @@ import App from './App.tsx';
 export { site, pages, jsonLd, llms } from './content/site.ts';
 
 export const render = (path = '/'): string => renderToString(<App path={path} />);
+
+export { default as notes } from './content/notes.json';
