@@ -1,5 +1,47 @@
 [
   {
+    "slug": "business-record-event-time-versus-entry-time",
+    "title": "Keep the event time separate from when staff entered it",
+    "primaryQuery": "business software event time vs record entry time",
+    "description": "Distinguish when a business event happened from when it was recorded. Test late entries and timezone boundaries before relying on a daily report.",
+    "published": "2026-12-22",
+    "author": "Copper Ledger Editorial",
+    "sections": [
+      {
+        "heading": "Start with the right distinction",
+        "text": "When a staff member enters yesterday’s delivery today, the delivery time and the entry time describe different events. Keep their meanings explicit. Otherwise, a report can move work between days without anyone deliberately changing the underlying transaction."
+      },
+      {
+        "heading": "Define the event being reported",
+        "text": "For a fictional maintenance desk, distinguish the time a job was completed, the time it was entered and the time a reviewer approved it. Ask which one places the job in a daily report. A field called date is not a complete definition."
+      },
+      {
+        "heading": "Keep a late entry understandable",
+        "text": "Suppose a job finished on Monday but the supervisor enters it on Tuesday. Keep the actual completion date and the entry history. Decide with the operator how reports show late entries, including whether a previously reviewed day is recalculated or reported as a later correction."
+      },
+      {
+        "heading": "Review the timezone boundary",
+        "text": "Where devices or teams span timezones, record which timezone defines the business day and what timestamps mean. A timestamp with a documented offset is clearer than an unexplained local clock value. The software’s storage format and the date displayed to staff are separate implementation choices to verify."
+      },
+      {
+        "heading": "Test the report with a small fixture",
+        "text": "Use two fictional jobs either side of the agreed day boundary and one deliberately late entry. Compare the daily list, totals and audit history with the written rule. Ask the delivery team to explain the result before staff depend on it for a closing routine."
+      },
+      {
+        "heading": "Try this next",
+        "text": "Write one sentence defining the date that controls a daily report, then test one late entry."
+      }
+    ],
+    "sources": [
+      "https://www.rfc-editor.org/rfc/rfc3339.html#section-5.6"
+    ],
+    "related": [
+      "software-project-handover-checklist",
+      "staging-acceptance-test-business-software"
+    ],
+    "editorialDate": "2026-12-22"
+  },
+  {
     "slug": "software-project-handover-checklist",
     "title": "What should a software project handover include?",
     "primaryQuery": "software project handover checklist",
@@ -17,7 +59,7 @@
       },
       {
         "heading": "Write down the boundaries of continuing support",
-        "text": "Record the contact route, included support work and how changes are requested. Separate fixes to agreed behaviour from new features and third-party costs. A useful final test is whether a new maintainer can locate the documents and explain the first steps without depending on one person\u2019s memory. Discuss gaps before closing the project, while the original team is still available."
+        "text": "Record the contact route, included support work and how changes are requested. Separate fixes to agreed behaviour from new features and third-party costs. A useful final test is whether a new maintainer can locate the documents and explain the first steps without depending on one person’s memory. Discuss gaps before closing the project, while the original team is still available."
       }
     ],
     "author": "Copper Ledger Editorial",
@@ -37,7 +79,7 @@
     "sections": [
       {
         "heading": "Make the environment recognisable",
-        "text": "Ask which address is for review, which version is installed and whether its accounts, payments and messages are isolated from production. An unfamiliar preview address is not evidence of isolation. GOV.UK\u2019s service guidance recommends staging that closely resembles production for testing. The practical buyer question is which live conditions have been represented and which remain untested."
+        "text": "Ask which address is for review, which version is installed and whether its accounts, payments and messages are isolated from production. An unfamiliar preview address is not evidence of isolation. GOV.UK’s service guidance recommends staging that closely resembles production for testing. The practical buyer question is which live conditions have been represented and which remain untested."
       },
       {
         "heading": "Review a complete scenario",
@@ -75,7 +117,7 @@
       },
       {
         "heading": "Define the cutover and fallback",
-        "text": "Agree when the old system stops accepting updates, how changes during the transition are handled and who signs off the reconciliation. Decide when the move must stop if agreed checks fail. GOV.UK\u2019s legacy guidance discusses keeping changeovers manageable; a trial gives the team evidence for its own cutover decision. Do not delete the old source simply because the new screen appears populated."
+        "text": "Agree when the old system stops accepting updates, how changes during the transition are handled and who signs off the reconciliation. Decide when the move must stop if agreed checks fail. GOV.UK’s legacy guidance discusses keeping changeovers manageable; a trial gives the team evidence for its own cutover decision. Do not delete the old source simply because the new screen appears populated."
       }
     ],
     "author": "Copper Ledger Editorial",
@@ -97,7 +139,7 @@
     "sections": [
       {
         "heading": "Start with the task behind the request",
-        "text": "Replace \u201cwe need another dashboard\u201d with a description of the decision a person cannot make today. Ask who is affected, when it happens and what they currently do instead. One staff member may need a missing filter while another needs different permissions; the same proposed screen will not necessarily solve both problems. Keep those underlying needs visible before estimating a design."
+        "text": "Replace “we need another dashboard” with a description of the decision a person cannot make today. Ask who is affected, when it happens and what they currently do instead. One staff member may need a missing filter while another needs different permissions; the same proposed screen will not necessarily solve both problems. Keep those underlying needs visible before estimating a design."
       },
       {
         "heading": "Compare consequences rather than enthusiasm",
@@ -129,7 +171,7 @@
       },
       {
         "heading": "Give the interruption a bounded routine",
-        "text": "Decide which tasks may continue manually and which must pause because they rely on current shared records. Give any temporary record a clear reference, time and responsible person. A hypothetical repair desk might record a customer\u2019s request on a controlled temporary form while postponing a status change that another branch could act on. Avoid collecting more personal information simply because the normal screen is unavailable."
+        "text": "Decide which tasks may continue manually and which must pause because they rely on current shared records. Give any temporary record a clear reference, time and responsible person. A hypothetical repair desk might record a customer’s request on a controlled temporary form while postponing a status change that another branch could act on. Avoid collecting more personal information simply because the normal screen is unavailable."
       },
       {
         "heading": "Reconcile before returning to normal",
@@ -181,7 +223,7 @@
     "sections": [
       {
         "heading": "Describe the difference you observed",
-        "text": "Start with what you were trying to do and the result you expected. Then state what actually happened, including the exact visible error. \u201cThe export button returned an empty file after I selected last week\u201d is more useful than \u201cthe system is broken.\u201d Include the date, time and environment so support does not investigate a staging event as a production incident."
+        "text": "Start with what you were trying to do and the result you expected. Then state what actually happened, including the exact visible error. “The export button returned an empty file after I selected last week” is more useful than “the system is broken.” Include the date, time and environment so support does not investigate a staging event as a production incident."
       },
       {
         "heading": "Add a small reproduction example",
@@ -237,11 +279,11 @@
     "sections": [
       {
         "heading": "Try the task without the expected shortcuts",
-        "text": "Use the keyboard to move through the form and confirm that each control has a meaningful label. Try a longer name, a missing optional answer and an incomplete required field. W3C\u2019s form guidance explains that people need understandable notifications when input needs correction. The business question is whether someone can identify the problem and continue the task."
+        "text": "Use the keyboard to move through the form and confirm that each control has a meaningful label. Try a longer name, a missing optional answer and an incomplete required field. W3C’s form guidance explains that people need understandable notifications when input needs correction. The business question is whether someone can identify the problem and continue the task."
       },
       {
         "heading": "Make recovery part of the review",
-        "text": "Submit a sample with a deliberately incorrect answer. Check that the message identifies the relevant field and explains what needs to change without discarding correct work elsewhere. Do not rely on colour alone to convey an error. An example instruction such as \u201cEnter the delivery contact\u2019s phone number\u201d gives more direction than a generic failure banner."
+        "text": "Submit a sample with a deliberately incorrect answer. Check that the message identifies the relevant field and explains what needs to change without discarding correct work elsewhere. Do not rely on colour alone to convey an error. An example instruction such as “Enter the delivery contact’s phone number” gives more direction than a generic failure banner."
       },
       {
         "heading": "Test the confirmation too",
@@ -271,7 +313,7 @@
       },
       {
         "heading": "Identify what continues after launch",
-        "text": "List hosting, third-party services, maintenance, support and future changes as separate responsibilities. Ask who pays each provider, who controls the account and how usage-related costs are reviewed. Do not accept a universal price estimate from a guide: the relevant figures come from the actual service choices and the supplier\u2019s written scope."
+        "text": "List hosting, third-party services, maintenance, support and future changes as separate responsibilities. Ask who pays each provider, who controls the account and how usage-related costs are reviewed. Do not accept a universal price estimate from a guide: the relevant figures come from the actual service choices and the supplier’s written scope."
       },
       {
         "heading": "Ask how completion will be demonstrated",

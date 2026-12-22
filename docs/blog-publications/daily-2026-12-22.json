@@ -1,0 +1,45 @@
+{
+  "site": "Copper Ledger",
+  "slug": "business-record-event-time-versus-entry-time",
+  "title": "Keep the event time separate from when staff entered it",
+  "primaryQuery": "business software event time vs record entry time",
+  "description": "Distinguish when a business event happened from when it was recorded. Test late entries and timezone boundaries before relying on a daily report.",
+  "intro": "When a staff member enters yesterday’s delivery today, the delivery time and the entry time describe different events. Keep their meanings explicit. Otherwise, a report can move work between days without anyone deliberately changing the underlying transaction.",
+  "sections": [
+    {
+      "heading": "Define the event being reported",
+      "text": "For a fictional maintenance desk, distinguish the time a job was completed, the time it was entered and the time a reviewer approved it. Ask which one places the job in a daily report. A field called date is not a complete definition."
+    },
+    {
+      "heading": "Keep a late entry understandable",
+      "text": "Suppose a job finished on Monday but the supervisor enters it on Tuesday. Keep the actual completion date and the entry history. Decide with the operator how reports show late entries, including whether a previously reviewed day is recalculated or reported as a later correction."
+    },
+    {
+      "heading": "Review the timezone boundary",
+      "text": "Where devices or teams span timezones, record which timezone defines the business day and what timestamps mean. A timestamp with a documented offset is clearer than an unexplained local clock value. The software’s storage format and the date displayed to staff are separate implementation choices to verify."
+    },
+    {
+      "heading": "Test the report with a small fixture",
+      "text": "Use two fictional jobs either side of the agreed day boundary and one deliberately late entry. Compare the daily list, totals and audit history with the written rule. Ask the delivery team to explain the result before staff depend on it for a closing routine."
+    }
+  ],
+  "action": "Write one sentence defining the date that controls a daily report, then test one late entry.",
+  "closestCurrentContent": "Integration reconciliation and staging acceptance guides",
+  "noveltyReason": "Existing guides trace mismatches and broad scenarios; none defines business event time separately from data-entry time.",
+  "intent": "business software event time vs record entry time",
+  "sources": [
+    {
+      "title": "RFC 3339: timestamps with offsets",
+      "url": "https://www.rfc-editor.org/rfc/rfc3339.html#section-5.6"
+    }
+  ],
+  "date": "2026-12-22",
+  "publicationPrecision": "day",
+  "status": "validated-draft-required-protected-review",
+  "authoring": "Original practical guidance; examples illustrative; no invented product capabilities or results.",
+  "sourceBase": "e5b465c03a44184a4aaa278ca8455628119bd2d6",
+  "image": "/images/journal/daily/business-record-event-time-versus-entry-time.svg",
+  "initialBatchPreserved": true,
+  "productionPublished": false,
+  "finalProductionRecord": "output/website-blog-rollout/daily-2026-12-22/copper-ledger-public-verification.json"
+}
