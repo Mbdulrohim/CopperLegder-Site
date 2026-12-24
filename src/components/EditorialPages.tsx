@@ -50,6 +50,16 @@ export function TeamPage() {
                 {founder.name}
               </h2>
               <p className="mt-3 text-base text-[#78716c]">{founder.role}</p>
+              {founder.url && (
+                <a
+                  href={founder.url}
+                  aria-label={`${founder.name}'s portfolio, ${new URL(founder.url).hostname}`}
+                  className="mt-6 group inline-flex items-center gap-3 border-b border-[#1c1917] pb-2 text-sm font-semibold"
+                >
+                  {new URL(founder.url).hostname}
+                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                </a>
+              )}
             </div>
           ))}
         </section>

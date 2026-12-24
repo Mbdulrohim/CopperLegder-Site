@@ -30,7 +30,7 @@ export const site = {
   ogImage: '/og.png',
   author: { name: 'Abdulrohim Mustapha', url: 'https://mbdulrohim.dev' },
   founders: [
-    { name: 'Abdulrohim Mustapha', role: 'Co-founder', initials: 'AM', url: null },
+    { name: 'Abdulrohim Mustapha', role: 'Co-founder', initials: 'AM', url: 'https://mbdulrohim.dev' },
     { name: 'Samsudeen Afolabi', role: 'Co-founder', initials: 'SA', url: null },
   ],
 } as const;
